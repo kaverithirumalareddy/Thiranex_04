@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!-- saved from url=(0055)file:///C:/Users/Reddy/Downloads/kaveri/kavi/task4.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog Platform with Comments</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f2f2f2;
+margin:0;
+}
+
+header{
+background:#0077cc;
+color:white;
+padding:20px;
+text-align:center;
+}
+
+.container{
+width:90%;
+margin:auto;
+padding:20px;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+background:#0077cc;
+color:white;
+padding:10px 20px;
+border:none;
+cursor:pointer;
+margin:5px;
+}
+
+.post{
+background:white;
+padding:15px;
+margin-top:15px;
+border-radius:8px;
+}
+
+.comment{
+background:#eeeeee;
+padding:8px;
+margin-top:5px;
+border-radius:5px;
+}
+
+footer{
+background:#333;
+color:white;
+text-align:center;
+padding:15px;
+margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Blog Platform</h1>
+<p>Create Posts and Add Comments</p>
+</header>
+
+<div class="container">
+
+<h2>User Login</h2>
+
+<input type="text" id="username" placeholder="Enter Username">
+
+<button onclick="login()">Login</button>
+
+<p id="status"></p>
+
+<hr>
+
+<h2>Create Blog Post</h2>
+
+<input type="text" id="title" placeholder="Blog Title">
+
+<textarea id="content" placeholder="Write your blog here"></textarea>
+
+<button onclick="addPost()">Publish Post</button>
+
+<h2>All Blog Posts</h2>
+
+<div id="posts"></div>
+
+</div>
+
+<footer>
+
+<p>© 2026 Blog Platform</p>
+
+</footer>
+
+<script>
+
+let logged=false;
+
+let currentUser="";
+
+let posts=[];
+
+function login(){
+
+let user=document.getElementById("username").value;
+
+if(user==""){
+alert("Enter Username");
+return;
+}
+
+logged=true;
+currentUser=user;
+
+document.getElementById("status").innerHTML="Welcome "+user;
+
+}
+
+function displayPosts(){
+
+let output="";
+
+posts.forEach(function(post,index){
+
+output+=`
+<div class="post">
+<h2>${post.title}</h2>
+<p>${post.content}</p>
+<p><b>Author:</b> ${post.author}</p>
+
+<input type="text" id="comment${index}" placeholder="Write Comment">
+
+<button onclick="addComment(${index})">Comment</button>
+
+<button onclick="editPost(${index})">Edit</button>
+
+<button onclick="deletePost(${index})">Delete</button>
+
+<div>
+${post.comments.map(c=>`<div class="comment">${c}</div>`).join("")}
+</div>
+
+</div>
+`;
+
+});
+
+document.getElementById("posts").innerHTML=output;
+
+}
+
+function addPost(){
+
+if(!logged){
+alert("Please Login");
+return;
+}
+
+let title=document.getElementById("title").value;
+let content=document.getElementById("content").value;
+
+if(title==""||content==""){
+alert("Fill all fields");
+return;
+}
+
+posts.push({
+title:title,
+content:content,
+author:currentUser,
+comments:[]
+});
+
+displayPosts();
+
+document.getElementById("title").value="";
+document.getElementById("content").value="";
+
+}
+
+function addComment(index){
+
+let text=document.getElementById("comment"+index).value;
+
+if(text=="") return;
+
+posts[index].comments.push(currentUser+": "+text);
+
+displayPosts();
+
+}
+
+function editPost(index){
+
+let newTitle=prompt("Edit Title",posts[index].title);
+
+if(newTitle!=null){
+posts[index].title=newTitle;
+displayPosts();
+}
+
+}
+
+function deletePost(index){
+
+posts.splice(index,1);
+
+displayPosts();
+
+}
+
+displayPosts();
+
+</script>
+
+
+</body></html>
